@@ -2,9 +2,9 @@ import java.sql.*;
 
 public class StudentDAO {
 
-    // CREATE
+
     public static void addStudent(int id, String name, int grade) {
-        String sql = "INSERT INTO students VALUES (?, ?, ?)";
+        String sql = "INSERT INTO public.students VALUES (?, ?, ?)";
 
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -21,9 +21,9 @@ public class StudentDAO {
         }
     }
 
-    // READ
+
     public static void getAllStudents() {
-        String sql = "SELECT * FROM students";
+        String sql = "SELECT * FROM public.students";
 
         try (Connection conn = DBConnection.getConnection();
              Statement st = conn.createStatement();
@@ -42,14 +42,14 @@ public class StudentDAO {
         }
     }
 
-    // UPDATE
-    public static void updateGrade(int id, int newGrade) {
-        String sql = "UPDATE students SET grade=? WHERE id=?";
+
+    public static void updateGrade(int id, int grade) {
+        String sql = "UPDATE public.students SET grade=? WHERE id=?";
 
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setInt(1, newGrade);
+            ps.setInt(1, grade);
             ps.setInt(2, id);
             ps.executeUpdate();
 
@@ -58,11 +58,11 @@ public class StudentDAO {
         } catch (SQLException e) {
             e.printStackTrace();
         }
-    }
+    } 
 
-    // DELETE
+
     public static void deleteStudent(int id) {
-        String sql = "DELETE FROM students WHERE id=?";
+        String sql = "DELETE FROM public.students WHERE id=?";
 
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -77,3 +77,4 @@ public class StudentDAO {
         }
     }
 }
+
